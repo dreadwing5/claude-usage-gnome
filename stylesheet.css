@@ -1,0 +1,7 @@
+.claude-usage { spacing: 6px; padding: 3px; }
+#panel .panel-button .claude-usage .claude-usage-icon { padding: 0; margin: 0; }
+.claude-usage-row { spacing: 7px; }
+.claude-usage-track { height: 5px; border-radius: 3px; background-color: rgba(255,255,255,0.14); }
+.claude-usage-fill { height: 5px; border-radius: 3px; background-color: rgba(255,255,255,0.7); }
+.claude-usage-dim { font-size: 9.5pt; color: rgba(255,255,255,0.85); }
+.claude-usage-bright { color: #ffffff; }
