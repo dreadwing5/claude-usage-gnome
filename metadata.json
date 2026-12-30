@@ -1,7 +1,7 @@
 {
   "uuid": "claude-usage@dreadwing5",
-  "name": "Claude Usage",
+  "name": "Claude Usage for GNOME",
   "description": "Shows how much of your weekly Claude limit is used in the top bar. Hover over it for the current session, the week, and when each one resets. Needs Claude Code. Not made by or linked to Anthropic.",
-  "url": "https://github.com/dreadwing5/claude-usage",
+  "url": "https://github.com/dreadwing5/claude-usage-gnome",
   "shell-version": ["46"]
 }

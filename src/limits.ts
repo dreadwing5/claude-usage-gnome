@@ -2,23 +2,22 @@ const MINUTE_MS = 60_000
 const HOUR_MINUTES = 60
 const DAY_MINUTES = 24 * HOUR_MINUTES
 
-/** One of Claude's limits, as Claude Code saves it. */
+/** One of Claude's limits. */
 export interface Limit {
-  /** Percent. */
-  readonly utilization: number | null
-  readonly resets_at: string | null
+  readonly percent: number
+  /** In milliseconds, or null when it has not started. */
+  readonly resetsAt: number | null
 }
 
 /** The moment it starts again, or null when that has passed or was never set. */
-export function resetsAt(limit: Limit | null | undefined, now: number): number | null {
-  const at = limit?.resets_at ? Date.parse(limit.resets_at) : NaN
-  return at > now ? at : null
+export function nextReset({resetsAt}: Limit, now: number): number | null {
+  return resetsAt && resetsAt > now ? resetsAt : null
 }
 
 /** How much is used, in whole percents. After the reset the saved number no longer counts. */
 export function used(limit: Limit, now: number): number {
-  const isOver = !!limit.resets_at && !resetsAt(limit, now)
-  return isOver ? 0 : Math.round(limit.utilization ?? 0)
+  const isOver = !!limit.resetsAt && !nextReset(limit, now)
+  return isOver ? 0 : Math.round(limit.percent)
 }
 
 /** Time left in the two largest units that matter, such as `3 d 4 h`. */

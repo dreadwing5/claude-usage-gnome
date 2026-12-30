@@ -8,7 +8,7 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js'
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js'
 import {claudeProgram, refreshUsage, savedUsage} from './claude.js'
 import type {Usage} from './claude.js'
-import {age} from './domain/limits.js'
+import {age} from './limits.js'
 import {isCancelled} from './errors.js'
 import {LimitRow} from './LimitRow.js'
 
@@ -102,7 +102,7 @@ export class UsageButton {
     try {
       await this.#read()
       const program = claudeProgram()
-      if (program && Date.now() - (this.#usage?.fetchedAtMs ?? 0) > oldestMs) {
+      if (program && Date.now() - (this.#usage?.fetchedAt ?? 0) > oldestMs) {
         await refreshUsage(program, this.#cancel)
         await this.#read()
       }
@@ -120,10 +120,9 @@ export class UsageButton {
 
   #show(): void {
     const now = Date.now()
-    const limits = this.#usage?.utilization
-    this.#session.show(limits?.five_hour, now)
-    this.#week.show(limits?.seven_day, now)
+    this.#session.show(this.#usage?.session ?? null, now)
+    this.#week.show(this.#usage?.week ?? null, now)
     this.#number.text = this.#week.percent
-    this.#age.text = this.#usage ? age(now - this.#usage.fetchedAtMs) : 'No numbers yet. Open Claude Code once.'
+    this.#age.text = this.#usage ? age(now - this.#usage.fetchedAt) : 'No numbers yet. Open Claude Code once.'
   }
 }

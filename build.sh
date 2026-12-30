@@ -6,4 +6,4 @@ rm -rf dist
 ./node_modules/.bin/tsc
 cp metadata.json stylesheet.css LICENSE dist/
 cp -r icons dist/
-gnome-extensions pack dist --force --extra-source=domain --extra-source=icons --extra-source=LICENSE $(cd dist && ls *.js | grep -v extension.js | sed 's/^/--extra-source=/')
+gnome-extensions pack dist --force --extra-source=icons --extra-source=LICENSE $(cd dist && ls *.js | grep -v extension.js | sed 's/^/--extra-source=/')

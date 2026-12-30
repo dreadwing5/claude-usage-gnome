@@ -1,23 +1,21 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {age, duration, resetsAt, used} from '../dist/domain/limits.js'
+import {age, duration, nextReset, used} from '../dist/limits.js'
 
 const MINUTE = 60_000
 const now = Date.parse('2026-01-10T12:00:00Z')
-const limit = {utilization: 22.6, resets_at: '2026-01-10T14:00:00Z'}
+const limit = {percent: 22.6, resetsAt: now + 120 * MINUTE}
 
 test('what is used is a whole percent, until the reset', () => {
   assert.equal(used(limit, now), 23)
   assert.equal(used(limit, now + 121 * MINUTE), 0)
-  assert.equal(used({utilization: null, resets_at: null}, now), 0)
-  assert.equal(used({utilization: 5, resets_at: null}, now), 5)
+  assert.equal(used({percent: 5, resetsAt: null}, now), 5)
 })
 
 test('a reset that has passed or was never set is none', () => {
-  assert.equal(resetsAt(limit, now), now + 120 * MINUTE)
-  assert.equal(resetsAt(limit, now + 120 * MINUTE), null)
-  assert.equal(resetsAt({utilization: 0, resets_at: null}, now), null)
-  assert.equal(resetsAt(undefined, now), null)
+  assert.equal(nextReset(limit, now), now + 120 * MINUTE)
+  assert.equal(nextReset(limit, now + 120 * MINUTE), null)
+  assert.equal(nextReset({percent: 0, resetsAt: null}, now), null)
 })
 
 test('time left is told in the two units that matter', () => {

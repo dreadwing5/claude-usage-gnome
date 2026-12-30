@@ -1,7 +1,7 @@
 import GLib from 'gi://GLib'
 import St from 'gi://St'
-import {duration, resetsAt, used} from './domain/limits.js'
-import type {Limit} from './domain/limits.js'
+import {duration, nextReset, used} from './limits.js'
+import type {Limit} from './limits.js'
 
 const BAR_WIDTH = 260
 const DAY_MS = 86_400_000
@@ -33,9 +33,9 @@ export class LimitRow {
     return this.#percent.text ?? ''
   }
 
-  show(limit: Limit | null | undefined, now: number): void {
+  show(limit: Limit | null, now: number): void {
     const percent = limit ? used(limit, now) : null
-    const reset = resetsAt(limit, now)
+    const reset = limit && nextReset(limit, now)
     this.#percent.text = percent === null ? '–' : `${percent}%`
     this.#bar.width = Math.round(BAR_WIDTH * Math.min(percent ?? 0, 100) / 100)
     this.#reset.text = reset ? `Resets in ${duration(reset - now)} (${clock(reset, now)})` : 'Not started yet'

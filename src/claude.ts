@@ -1,6 +1,6 @@
 import Gio from 'gi://Gio'
 import GLib from 'gi://GLib'
-import type {Limit} from './domain/limits.js'
+import type {Limit} from './limits.js'
 
 const HOME = GLib.get_home_dir()
 const SAVED = `${HOME}/.claude.json`
@@ -10,9 +10,27 @@ const LONGEST_SECONDS = 30
 
 /** What Claude Code last heard about its limits. */
 export interface Usage {
-  readonly fetchedAtMs: number
-  readonly utilization: {readonly five_hour?: Limit | null, readonly seven_day?: Limit | null}
+  readonly fetchedAt: number
+  readonly session: Limit | null
+  readonly week: Limit | null
 }
+
+/** A limit, spelled as in Claude Code's file. */
+interface SavedLimit {
+  readonly utilization: number | null
+  readonly resets_at: string | null
+}
+
+/** The part of Claude Code's file that is used here. */
+interface Saved {
+  readonly cachedUsageUtilization?: {
+    readonly fetchedAtMs: number
+    readonly utilization: {readonly five_hour?: SavedLimit | null, readonly seven_day?: SavedLimit | null}
+  }
+}
+
+const toLimit = (saved: SavedLimit | null | undefined): Limit | null =>
+  saved ? {percent: saved.utilization ?? 0, resetsAt: saved.resets_at ? Date.parse(saved.resets_at) : null} : null
 
 /** Claude Code's program, or null when it is not installed. */
 export const claudeProgram = (): string | null =>
@@ -30,7 +48,10 @@ export async function savedUsage(cancel: Gio.Cancellable): Promise<Usage | null>
       }
     })
   })
-  return (JSON.parse(new TextDecoder().decode(bytes)) as {cachedUsageUtilization?: Usage}).cachedUsageUtilization ?? null
+  const {cachedUsageUtilization: saved} = JSON.parse(new TextDecoder().decode(bytes)) as Saved
+  if (!saved) return null
+  const {five_hour: session, seven_day: week} = saved.utilization
+  return {fetchedAt: saved.fetchedAtMs, session: toLimit(session), week: toLimit(week)}
 }
 
 /** Has Claude Code ask for new numbers and save them. This uses none of the limit. */

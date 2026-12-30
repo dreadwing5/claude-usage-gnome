@@ -1,10 +1,10 @@
 # Contributing
 
-Ideas, bugs and pull requests are welcome. For something big, [open an issue](https://github.com/dreadwing5/claude-usage/issues) first so we can talk about it.
+Ideas, bugs and pull requests are welcome. For something big, [open an issue](https://github.com/dreadwing5/claude-usage-gnome/issues) first so we can talk about it.
 
 ## Build it
 
-Claude Usage is written in TypeScript. You need GNOME 46, [pnpm](https://pnpm.io) and Node 24.
+Claude Usage for GNOME is written in TypeScript. You need GNOME 46, [pnpm](https://pnpm.io) and Node 24.
 
 ```sh
 pnpm install
