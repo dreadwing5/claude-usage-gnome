@@ -25,20 +25,9 @@ You need GNOME 46, which comes with Ubuntu 24.04, and [Claude Code](https://code
 
 Claude Code saves them in `~/.claude.json`. The add-on reads only that part of the file, and asks Claude Code to renew the numbers when they are more than ten minutes old. It never sees your login and sends nothing anywhere itself.
 
-## Build it
-
-It is written in TypeScript. With [pnpm](https://pnpm.io) and Node:
-
-```sh
-pnpm install
-pnpm test
-```
-
-That builds the zip and runs the tests.
-
 ## Made with AI
 
-This was my idea, and Claude Opus 5.6 wrote the code. It is tested, but if anything is wrong I take full responsibility. [Open an issue](https://github.com/dreadwing5/claude-usage/issues) and tell me.
+This was my idea, and Claude Opus 5.6 wrote the code. It is tested, but if anything is wrong I take full responsibility. [Open an issue](https://github.com/dreadwing5/claude-usage/issues) and tell me, or send a pull request: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
